@@ -1,0 +1,624 @@
+/* 智能推荐页面 - 澳门旅游主题 */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%);
+  padding-bottom: 40rpx;
+}
+
+/* 页面标题 */
+.page-header {
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  padding: 60rpx 40rpx 80rpx;
+  position: relative;
+}
+
+.page-header::after {
+  content: '';
+  position: absolute;
+  bottom: -40rpx;
+  left: 0;
+  right: 0;
+  height: 80rpx;
+  background: linear-gradient(180deg, #F0F9FF 0%, transparent 100%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 16rpx;
+}
+
+.header-desc {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 筛选区域 */
+.filter-section {
+  margin: -40rpx 30rpx 30rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(14, 165, 233, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.filter-group {
+  margin-bottom: 40rpx;
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.group-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.title-line {
+  width: 6rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #0EA5E9 0%, #0284C7 100%);
+  border-radius: 3rpx;
+  margin-right: 16rpx;
+}
+
+.group-title text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+/* 预算范围 */
+.budget-list {
+  display: flex;
+  gap: 16rpx;
+}
+
+.budget-item {
+  flex: 1;
+  background: #F8FAFC;
+  border: 2rpx solid #E2E8F0;
+  border-radius: 16rpx;
+  padding: 24rpx 16rpx;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.budget-item.active {
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  border-color: #0EA5E9;
+  box-shadow: 0 8rpx 24rpx rgba(14, 165, 233, 0.3);
+}
+
+.budget-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8rpx;
+}
+
+.budget-item.active .budget-name {
+  color: #FFFFFF;
+}
+
+.budget-range {
+  font-size: 24rpx;
+  color: #64748B;
+}
+
+.budget-item.active .budget-range {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.budget-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8rpx;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.budget-features text {
+  font-size: 20rpx;
+  padding: 6rpx 12rpx;
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  border-radius: 8rpx;
+}
+
+/* 场地偏好 */
+.venue-list {
+  display: flex;
+  gap: 16rpx;
+}
+
+.venue-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  background: #F8FAFC;
+  border: 2rpx solid #E2E8F0;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #475569;
+  transition: all 0.3s ease;
+}
+
+.venue-item.active {
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  border-color: #0EA5E9;
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 24rpx rgba(14, 165, 233, 0.3);
+}
+
+/* 快捷筛选 */
+.quick-filters {
+  display: flex;
+  gap: 16rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #F1F5F9;
+}
+
+.quick-tag {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 28rpx;
+  background: #F8FAFC;
+  border: 2rpx solid #E2E8F0;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #475569;
+  transition: all 0.3s ease;
+}
+
+.quick-tag.active {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  border-color: #10B981;
+  color: #FFFFFF;
+}
+
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36rpx;
+  height: 36rpx;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 22rpx;
+  border-radius: 18rpx;
+  margin-left: 12rpx;
+  padding: 0 10rpx;
+}
+
+/* 统计栏 */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 0 30rpx 30rpx;
+  padding: 30rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(14, 165, 233, 0.08);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 8rpx;
+}
+
+.stat-item.highlight .stat-value {
+  color: #10B981;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #64748B;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: #E2E8F0;
+}
+
+/* 推荐列表 */
+.recommend-section {
+  padding: 0 30rpx;
+}
+
+/* 加载状态 */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.loading-dot {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid #E2E8F0;
+  border-top-color: #0EA5E9;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 空状态 */
+.empty-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%);
+  border-radius: 50%;
+  margin-bottom: 30rpx;
+  position: relative;
+}
+
+.empty-icon::after {
+  content: '🔍';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 80rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #64748B;
+  margin-bottom: 40rpx;
+}
+
+.btn-reset {
+  padding: 24rpx 60rpx;
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  color: #FFFFFF;
+  font-size: 28rpx;
+  border-radius: 40rpx;
+}
+
+/* 景点列表 */
+.attraction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.attraction-item {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.item-image-wrap {
+  position: relative;
+  width: 240rpx;
+  height: 240rpx;
+  flex-shrink: 0;
+}
+
+.item-image {
+  width: 100%;
+  height: 100%;
+}
+
+.item-badges {
+  position: absolute;
+  top: 16rpx;
+  left: 16rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.badge {
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+}
+
+.badge.indoor {
+  background: #DBEAFE;
+  color: #0369A1;
+}
+
+.badge.outdoor {
+  background: #D1FAE5;
+  color: #047857;
+}
+
+.badge.open {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.badge.free {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.item-content {
+  flex: 1;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+}
+
+.item-name {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1E293B;
+  margin-right: 16rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-category {
+  padding: 8rpx 16rpx;
+  background: #F1F5F9;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #64748B;
+}
+
+.item-district {
+  font-size: 26rpx;
+  color: #64748B;
+  margin-bottom: 16rpx;
+}
+
+.item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.item-tags text {
+  padding: 6rpx 16rpx;
+  background: #F8FAFC;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #64748B;
+}
+
+.item-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F1F5F9;
+}
+
+.item-price {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #EF4444;
+}
+
+.item-price.free {
+  color: #10B981;
+}
+
+.item-price.unknown {
+  color: #94A3B8;
+  font-weight: 400;
+}
+
+.item-hours {
+  font-size: 24rpx;
+  color: #64748B;
+}
+
+/* 筛选面板 */
+.filter-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.filter-panel.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+.panel-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.panel-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 30rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.filter-panel.show .panel-content {
+  transform: translateY(0);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.panel-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.panel-close {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-line {
+  width: 32rpx;
+  height: 4rpx;
+  background: #94A3B8;
+  border-radius: 2rpx;
+  transform: rotate(45deg);
+  position: relative;
+}
+
+.close-line::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #94A3B8;
+  border-radius: 2rpx;
+  transform: rotate(90deg);
+}
+
+.category-list {
+  max-height: 600rpx;
+  overflow-y: auto;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #F1F5F9;
+}
+
+.category-item:last-child {
+  border-bottom: none;
+}
+
+.category-check {
+  width: 44rpx;
+  height: 44rpx;
+  border: 3rpx solid #CBD5E1;
+  border-radius: 10rpx;
+  margin-right: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-item.active .category-check {
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  border-color: #0EA5E9;
+}
+
+.check-mark {
+  width: 24rpx;
+  height: 14rpx;
+  border-left: 4rpx solid #FFFFFF;
+  border-bottom: 4rpx solid #FFFFFF;
+  transform: rotate(-45deg) translate(2rpx, -2rpx);
+}
+
+.category-name {
+  flex: 1;
+  font-size: 30rpx;
+  color: #334155;
+}
+
+.category-item.active .category-name {
+  color: #0EA5E9;
+  font-weight: 500;
+}
+
+.panel-footer {
+  display: flex;
+  gap: 20rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid #F1F5F9;
+}
+
+.btn-clear, .btn-confirm {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn-clear {
+  background: #F1F5F9;
+  color: #64748B;
+}
+
+.btn-confirm {
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 24rpx rgba(14, 165, 233, 0.3);
+}

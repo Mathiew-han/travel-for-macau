@@ -1,0 +1,156 @@
+<!--pages/user/user.wxml-->
+<view class="user-container">
+  <view class="not-logged-in" wx:if="{{!isLoggedIn}}">
+    <view class="login-prompt">
+      <button class="login-btn" bindtap="goToLogin">立即登录</button>
+      <view class="register-link">
+        <text class="link-text">还没有账号？</text>
+        <text class="link-action" bindtap="goToRegister">立即注册</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已登录状态 -->
+  <view class="logged-in" wx:else>
+    <!-- 用户信息卡片 -->
+    <view class="user-header">
+      <view class="user-card">
+        <view class="avatar-wrapper" bindtap="changeAvatar">
+          <image 
+            src="{{userInfo.avatar || '/assets/images/default-avatar.png'}}" 
+            class="avatar" 
+            mode="aspectFill"
+          ></image>
+          <view class="avatar-badge">
+          </view>
+        </view>
+        <view class="user-info">
+          <text class="nickname">{{userInfo.nickname || userInfo.username || '未设置昵称'}}</text>
+          <text class="username">@{{userInfo.username || ''}}</text>
+        </view>
+        <view class="edit-btn" bindtap="changeNickname">
+          编辑
+        </view>
+      </view>
+
+      <!-- 统计信息 -->
+      <view class="stats-card">
+        <view class="stat-item" bindtap="goToFavorites">
+          <text class="stat-value">{{favoritesStats.total || 0}}</text>
+          <text class="stat-label">收藏</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{favoritesStats.visited || 0}}</text>
+          <text class="stat-label">已游览</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{favoritesStats.planning || 0}}</text>
+          <text class="stat-label">计划中</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="menu-section">
+      <view class="menu-group">
+        <view class="menu-title">
+          <text class="title-text">个人信息</text>
+        </view>
+        <view class="menu-list">
+          <view class="menu-item" bindtap="changeNickname">
+            <view class="item-left">
+              <text class="item-text">修改昵称</text>
+            </view>
+            <view class="item-right">
+              <text class="item-value">{{userInfo.nickname || '未设置'}}</text>
+              <text class="item-arrow">›</text>
+            </view>
+          </view>
+          <view class="menu-item" bindtap="changeEmail">
+            <view class="item-left">
+              <text class="item-text">邮箱</text>
+            </view>
+            <view class="item-right">
+              <text class="item-value">{{userInfo.email || '未设置'}}</text>
+              <text class="item-arrow">›</text>
+            </view>
+          </view>
+          <view class="menu-item" bindtap="changePhone">
+            <view class="item-left">
+              <text class="item-text">手机号</text>
+            </view>
+            <view class="item-right">
+              <text class="item-value">{{userInfo.phone || '未设置'}}</text>
+              <text class="item-arrow">›</text>
+            </view>
+          </view>
+          <view class="menu-item" bindtap="goToPreferences">
+            <view class="item-left">
+              <text class="item-text">兴趣偏好</text>
+            </view>
+            <view class="item-right">
+              <text class="item-value">去设置</text>
+              <text class="item-arrow">›</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="menu-group">
+        <view class="menu-title">
+          <text class="title-text">账号设置</text>
+        </view>
+        <view class="menu-list">
+          <view class="menu-item" bindtap="changePassword">
+            <view class="item-left">
+              <text class="item-text">修改密码</text>
+            </view>
+            <view class="item-right">
+              <text class="item-arrow">›</text>
+            </view>
+          </view>
+          <view class="menu-item" bindtap="goToFavorites">
+            <view class="item-left">
+              <text class="item-text">我的收藏</text>
+            </view>
+            <view class="item-right">
+              <text class="item-value">{{favoritesStats.total || 0}} 个</text>
+              <text class="item-arrow">›</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="menu-group">
+        <view class="menu-title">
+          <text class="title-text">其他</text>
+        </view>
+        <view class="menu-list">
+          <view class="menu-item" bindtap="showAbout">
+            <view class="item-left">
+              <text class="item-text">关于我们</text>
+            </view>
+            <view class="item-right">
+              <text class="item-arrow">›</text>
+            </view>
+          </view>
+          <view class="menu-item" bindtap="contactService">
+            <view class="item-left">
+              <text class="item-text">联系客服</text>
+            </view>
+            <view class="item-right">
+              <text class="item-arrow">›</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退出登录按钮 -->
+    <view class="logout-section">
+      <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+    </view>
+  </view>
+</view>

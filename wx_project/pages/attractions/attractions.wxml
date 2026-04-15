@@ -1,0 +1,105 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input 
+      class="search-input" 
+      placeholder="搜索景点" 
+      value="{{keyword}}" 
+      bindconfirm="onSearch"
+      bindinput="onKeywordInput"
+    />
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <picker 
+      class="filter-item" 
+      mode="selector" 
+      range="{{categories}}" 
+      bindchange="onCategoryChange"
+    >
+      <view class="picker">
+        {{selectedCategory || '分类'}}
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+
+    <picker 
+      class="filter-item" 
+      mode="selector" 
+      range="{{districts}}" 
+      bindchange="onDistrictChange"
+    >
+      <view class="picker">
+        {{selectedDistrict || '区域'}}
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+
+    <picker 
+      class="filter-item" 
+      mode="selector" 
+      range="{{sortOptions}}" 
+      bindchange="onSortChange"
+    >
+      <view class="picker">
+        {{selectedSort || '排序'}}
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 景点列表 -->
+  <view class="attraction-list">
+    <block wx:if="{{attractions.length > 0}}">
+      <view 
+        class="attraction-card" 
+        wx:for="{{attractions}}" 
+        wx:key="id"
+        bindtap="goToDetail"
+        data-id="{{item.id}}"
+      >
+        <image 
+          class="attraction-image" 
+          src="{{item.image}}" 
+          mode="aspectFill"
+          lazy-load
+        />
+        <view class="attraction-info">
+          <view class="attraction-name">{{item.name}}</view>
+          <view class="attraction-location">
+            {{item.district}}
+          </view>
+          <view class="attraction-tags">
+            <view class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">
+              {{tag}}
+            </view>
+          </view>
+          <view class="attraction-footer">
+            <view class="attraction-rating">
+              <text>★</text>
+              <text>{{item.popularity}}</text>
+            </view>
+            <view class="visit-btn">查看详情</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty" wx:elif="{{!loading}}">
+      <text class="empty-text">暂无景点数据</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{attractions.length > 0 && hasMore}}">
+    <button class="load-more-btn" bindtap="loadMore" loading="{{loadingMore}}">
+      {{loadingMore ? '加载中...' : '加载更多'}}
+    </button>
+  </view>
+</view>

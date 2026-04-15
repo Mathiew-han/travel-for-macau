@@ -1,0 +1,99 @@
+<view class="container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 错误提示 -->
+  <view wx:if="{{error}}" class="error">
+    <text>{{error}}</text>
+  </view>
+
+  <!-- 景点详情 -->
+  <view wx:if="{{attraction && !loading}}" class="detail">
+    <!-- 图片轮播 -->
+    <swiper class="swiper" indicator-dots="{{attraction.images.length > 1}}" autoplay circular>
+      <swiper-item wx:for="{{attraction.images}}" wx:key="index">
+        <image src="{{item}}" mode="aspectFill" class="swiper-image" />
+      </swiper-item>
+    </swiper>
+
+    <!-- 基本信息 -->
+    <view class="info-section">
+      <view class="header">
+        <text class="name">{{attraction.name}}</text>
+        <text class="en-name">{{attraction.nameEn || ''}}</text>
+      </view>
+      
+      <view class="location">
+        <text class="text">{{attraction.district || ''}}</text>
+        <text class="address">{{attraction.address || ''}}</text>
+      </view>
+
+      <!-- 标签 -->
+      <view class="tags" wx:if="{{attraction.tags && attraction.tags.length > 0}}">
+        <text class="tag" wx:for="{{attraction.tags}}" wx:key="index">{{item}}</text>
+      </view>
+
+      <!-- 评分 -->
+      <view class="rating">
+        <text class="star">★</text>
+        <text class="score">{{attraction.popularity || 0}}</text>
+        <text class="label">人气</text>
+      </view>
+    </view>
+
+    <!-- 描述 -->
+    <view class="section">
+      <view class="section-title">景点介绍</view>
+      <text class="description">{{attraction.description || '暂无介绍'}}</text>
+    </view>
+
+    <!-- 开放信息 -->
+    <view class="section">
+      <view class="section-title">开放信息</view>
+      <view class="info-row">
+        <text class="label">开放时间</text>
+        <text class="value">{{attraction.openingHours || '暂无信息'}}</text>
+      </view>
+      <view class="info-row" wx:if="{{attraction.openingRemarks}}">
+        <text class="label">备注</text>
+        <text class="value">{{attraction.openingRemarks}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">门票</text>
+        <text class="value">{{attraction.admissionFee || '免费'}}</text>
+      </view>
+      <view class="info-row" wx:if="{{attraction.facilities}}">
+        <text class="label">设施</text>
+        <text class="value">{{attraction.facilities}}</text>
+      </view>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="section" wx:if="{{attraction.contactPhone || attraction.website}}">
+      <view class="section-title">联系方式</view>
+      <view class="info-row" wx:if="{{attraction.contactPhone}}">
+        <text class="label">电话</text>
+        <text class="value phone-link" bindtap="makePhoneCall">{{attraction.contactPhone}}</text>
+      </view>
+      <view class="info-row" wx:if="{{attraction.website}}">
+        <text class="label">官网</text>
+        <text class="value link" bindtap="openWebsite">{{attraction.website}}</text>
+      </view>
+    </view>
+
+    <!-- 收藏和导航按钮 -->
+    <view class="footer">
+      <button class="btn-favorite {{isFavorite ? 'favorited' : ''}}" bindtap="toggleFavorite">
+        <text>{{isFavorite ? '已收藏' : '收藏'}}</text>
+      </button>
+      <button class="btn-route" bindtap="goToRoutePlan">
+        <text>路径规划</text>
+      </button>
+      <button class="btn-map" bindtap="openMap">
+        <text>导航</text>
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,207 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 位置选择卡片 -->
+  <view class="location-card" wx:if="{{!loading}}">
+    <view class="location-header">
+      <text class="location-label">📍 当前位置</text>
+      <button class="location-btn" bindtap="showLocationPicker">更改</button>
+    </view>
+    <view class="location-display">
+      <text class="location-name">{{userLocation.name || '澳门'}}</text>
+      <text class="location-coords" wx:if="{{userLocation && userLocation.displayLongitude && userLocation.displayLatitude}}">
+        {{userLocation.displayLongitude}}, {{userLocation.displayLatitude}}
+      </text>
+    </view>
+    <view class="location-actions">
+      <button class="action-btn" bindtap="goToRoutePlan">
+        <text class="icon">🗺️</text>
+        <text>路线规划</text>
+      </button>
+      <button class="action-btn" bindtap="goToAttractions">
+        <text class="icon">🎯</text>
+        <text>景点导航</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 智能推荐快捷入口 -->
+  <view class="smart-recommend-card" wx:if="{{!loading}}">
+    <view class="smart-header">
+      <text class="smart-title">智能推荐</text>
+      <text class="smart-desc">根据您的偏好定制推荐</text>
+    </view>
+    <view class="smart-actions">
+      <view class="smart-btn primary" bindtap="goToSmartRecommend">
+        <text class="btn-text">智能推荐</text>
+      </view>
+      <view class="smart-btn" bindtap="goToInterestSurvey">
+        <text class="btn-text">兴趣调查</text>
+      </view>
+      <!-- <view class="smart-btn" bindtap="goToRecommend">
+        <text class="btn-text">热门推荐</text>
+      </view> -->
+    </view>
+  </view>
+
+  <!-- 天气卡片 -->
+  <view class="weather-card" wx:if="{{weather}}">
+    <view class="weather-header">
+      <text class="location">澳门</text>
+      <text class="update-time">更新于 {{weather.updateTime || '刚刚'}}</text>
+    </view>
+
+    <view class="weather-main">
+      <text class="weather-icon">{{getWeatherIcon(weather.weather_condition)}}</text>
+      <view class="weather-info">
+        <text class="weather-temp">{{weather.temperature}}°C</text>
+        <text class="weather-condition">{{weather.weather_condition}}</text>
+      </view>
+    </view>
+
+    <view class="weather-details">
+      <view class="detail-item">
+        <text class="label">湿度</text>
+        <text class="value">{{weather.humidity || '-'}}%</text>
+      </view>
+      <view class="detail-item">
+        <text class="label">风向</text>
+        <text class="value">{{weather.wind_direction || '-'}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="label">风速</text>
+        <text class="value">{{weather.wind_speed || '-'}}级</text>
+      </view>
+    </view>
+
+    <view class="weather-advice {{weather.isGoodForOutdoor ? 'good' : 'bad'}}">
+      <text>{{weather.travelAdvice || '天气适宜，适合游览'}}</text>
+    </view>
+
+    <view class="weather-more" bindtap="goToWeather">
+      <text>查看天气预报</text>
+      <text class="arrow">→</text>
+    </view>
+  </view>
+
+  <!-- 推荐景点区域 -->
+  <view class="attractions-section" wx:if="{{!loading}}">
+    <view class="section-header">
+      <text class="section-title">热门景点</text>
+      <text class="section-more" bindtap="goToAttractions">更多 →</text>
+    </view>
+
+    <!-- 景点卡片列表 -->
+    <view class="attractions-list">
+      <view
+        class="attraction-card"
+        wx:for="{{popularAttractions}}"
+        wx:key="id"
+        bindtap="goToDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="attraction-content">
+          <view class="attraction-thumb">
+            <image
+              src="{{item.image || item.imageUrl}}"
+              mode="aspectFill"
+              lazy-load
+            ></image>
+          </view>
+          <view class="attraction-detail">
+            <text class="attraction-name">{{item.name}}</text>
+            <view class="attraction-meta">
+              <text class="attraction-location">
+                {{item.district}}
+              </text>
+              <text class="attraction-tag" wx:if="{{item.category}}">{{item.category}}</text>
+            </view>
+            <text class="attraction-desc" wx:if="{{item.description}}">{{item.description}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && popularAttractions.length == 0}}">
+    <text class="empty-text">暂无景点数据</text>
+    <text class="empty-hint">下拉刷新试试</text>
+  </view>
+
+  <!-- 位置选择弹窗 -->
+  <view class="modal-overlay" wx:if="{{showLocationPicker}}" bindtap="closeLocationPicker"></view>
+  <view class="modal-popup" wx:if="{{showLocationPicker}}">
+    <view class="location-picker">
+      <view class="picker-header">
+        <text class="picker-title">选择位置</text>
+        <text class="close-btn" bindtap="closeLocationPicker">✕</text>
+      </view>
+
+      <scroll-view class="picker-content" scroll-y>
+        <!-- 当前位置选项 -->
+        <view class="location-option" bindtap="useCurrentLocation">
+          <view class="option-icon">📍</view>
+          <view class="option-info">
+            <text class="option-name">使用默认位置</text>
+            <text class="option-desc">使用澳门中心位置</text>
+          </view>
+          <text class="option-arrow">→</text>
+        </view>
+
+        <!-- 地图选点选项 -->
+        <view class="location-option" bindtap="showMapSelect">
+          <view class="option-icon">🗺️</view>
+          <view class="option-info">
+            <text class="option-name">地图选点</text>
+            <text class="option-desc">在地图上选择您的位置</text>
+          </view>
+          <text class="option-arrow">→</text>
+        </view>
+
+        <!-- 预设位置选项 -->
+        <view class="location-option" wx:for="{{locationOptions}}" wx:key="value" data-index="{{index}}" bindtap="selectLocation">
+          <view class="option-icon">📌</view>
+          <view class="option-info">
+            <text class="option-name">{{item.name}}</text>
+            <text class="option-desc" wx:if="{{item.displayLongitude && item.displayLatitude}}">{{item.displayLongitude}}, {{item.displayLatitude}}</text>
+          </view>
+          <text class="option-check" wx:if="{{selectedLocationIndex === index}}">✓</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 地图选点模式 -->
+  <view class="map-overlay" wx:if="{{mapSelectMode}}" bindtap="closeLocationPicker"></view>
+  <view class="map-select-modal" wx:if="{{mapSelectMode}}">
+    <view class="map-select-header">
+      <text class="map-select-title">点击地图选择位置</text>
+      <text class="close-btn" bindtap="closeLocationPicker">✕</text>
+    </view>
+    <map
+      id="location-map"
+      longitude="{{mapConfig.longitude}}"
+      latitude="{{mapConfig.latitude}}"
+      scale="{{mapConfig.scale}}"
+      markers="{{mapConfig.markers}}"
+      bindregionchange="onMapRegionChange"
+      style="width: 100%; height: 100%;"
+    ></map>
+    <view class="map-center-marker">
+      <view class="map-pin"></view>
+      <view class="map-pin-core"></view>
+    </view>
+    <view class="map-select-footer">
+      <view class="map-location-info">
+        <text class="map-location-name">{{mapCenterName || '自定义位置'}}</text>
+        <text class="map-location-desc">{{mapCenterDesc}}</text>
+      </view>
+      <button class="map-confirm-btn" bindtap="confirmMapCenter">确定</button>
+    </view>
+  </view>
+</view>

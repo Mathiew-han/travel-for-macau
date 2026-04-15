@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "天气预报",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#F0F9FF",
+  "backgroundTextStyle": "dark"
+}

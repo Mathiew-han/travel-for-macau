@@ -1,0 +1,144 @@
+<!-- 兴趣调查页面 -->
+<view class="container">
+  <!-- 未登录提示 -->
+  <view class="login-wrap" wx:if="{{!isLoggedIn && !loading}}">
+    <view class="login-icon"></view>
+    <view class="login-title">请先登录</view>
+    <view class="login-desc">登录后可保存您的兴趣偏好，获得更精准的景点推荐</view>
+    <view class="btn-primary" bindtap="goToLogin">立即登录</view>
+    <view class="btn-text" bindtap="goBack">暂不登录</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-dot"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- 历史记录概览 -->
+  <view class="history-wrap" wx:if="{{isLoggedIn && hasSurveyHistory && !showHistory}}">
+    <view class="history-card">
+      <view class="history-header">
+        <view class="history-icon"></view>
+        <view class="history-title">您的旅行偏好</view>
+        <view class="history-time" wx:if="{{surveyHistory.submitTime}}">提交于 {{surveyHistory.submitTime.substring(0, 10)}}</view>
+      </view>
+      
+      <view class="preference-list" wx:if="{{surveyHistory}}">
+        <view class="preference-item" wx:if="{{surveyHistory.interestCategories && surveyHistory.interestCategories.length > 0}}">
+          <view class="pref-label">感兴趣的分类</view>
+          <view class="pref-tags">
+            <text wx:for="{{surveyHistory.interestCategories}}" wx:for-item="cat" wx:key="*this">{{cat}}</text>
+          </view>
+        </view>
+        
+        <view class="preference-item" wx:if="{{surveyHistory.interestTags && surveyHistory.interestTags.length > 0}}">
+          <view class="pref-label">感兴趣的标签</view>
+          <view class="pref-tags">
+            <text wx:for="{{surveyHistory.interestTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+        </view>
+        
+        <view class="preference-item" wx:if="{{surveyHistory.budgetPreference}}">
+          <view class="pref-label">预算偏好</view>
+          <view class="pref-value">
+            {{surveyHistory.budgetPreference === 'low' ? '经济实惠' : 
+              surveyHistory.budgetPreference === 'medium' ? '适中消费' : 
+              surveyHistory.budgetPreference === 'high' ? '高端体验' : '自动匹配'}}
+          </view>
+        </view>
+      </view>
+      
+      <!-- 空状态 -->
+      <view class="preference-list" wx:else>
+        <view class="preference-item">
+          <view class="pref-label">状态</view>
+          <view class="pref-value">数据加载中...</view>
+        </view>
+      </view>
+      
+      <view class="history-actions">
+        <view class="btn-secondary" bindtap="startNewSurvey">重新填写</view>
+        <view class="btn-primary" bindtap="goToRecommend">查看推荐</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 问卷内容 -->
+  <block wx:if="{{isLoggedIn && survey && showHistory}}">
+    <!-- 进度区域 -->
+    <view class="progress-section">
+      <view class="progress-info">
+        <text class="progress-text">问题 {{currentStep + 1}}/{{survey.questions.length}}</text>
+        <text class="progress-percent">{{progress}}%</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progress}}%"></view>
+      </view>
+    </view>
+
+    <!-- 题目卡片 -->
+    <view class="question-card">
+      <view class="question-content" wx:for="{{survey.questions}}" wx:key="id" wx:if="{{index === currentStep}}">
+        <view class="question-title">{{item.question}}</view>
+        <view class="question-tip" wx:if="{{item.type === 'multi'}}">可多选</view>
+
+        <!-- 单选 -->
+        <view class="options-list" wx:if="{{item.type === 'single'}}">
+          <view 
+            class="option-item {{answers[item.id] === option ? 'selected' : ''}}"
+            wx:for="{{item.options}}"
+            wx:for-item="option"
+            wx:key="option"
+            bindtap="onSingleSelect"
+            data-question-id="{{item.id}}"
+            data-value="{{option}}"
+          >
+            <view class="option-radio">
+              <view class="radio-inner" wx:if="{{answers[item.id] === option}}"></view>
+            </view>
+            <text class="option-text">{{option}}</text>
+          </view>
+        </view>
+
+        <!-- 多选 -->
+        <view class="options-list" wx:if="{{item.type === 'multi'}}">
+          <view 
+            class="option-item {{option.checked ? 'selected' : ''}}"
+            wx:for="{{item.optionsWithStatus}}"
+            wx:for-item="option"
+            wx:key="value"
+            bindtap="onMultiSelect"
+            data-question-id="{{item.id}}"
+            data-value="{{option.value}}"
+          >
+            <view class="option-checkbox">
+              <view class="check-inner" wx:if="{{option.checked}}"></view>
+            </view>
+            <text class="option-text">{{option.value}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 导航按钮 -->
+    <view class="nav-bar">
+      <view 
+        class="btn-prev {{currentStep === 0 ? 'disabled' : ''}}"
+        bindtap="prevStep"
+      >上一题</view>
+      
+      <view 
+        class="btn-next"
+        bindtap="{{currentStep === survey.questions.length - 1 ? 'submitSurvey' : 'nextStep'}}"
+      >
+        {{currentStep === survey.questions.length - 1 ? '提交' : '下一题'}}
+      </view>
+    </view>
+    
+    <!-- 返回历史记录按钮 -->
+    <view class="back-history" wx:if="{{hasSurveyHistory}}" bindtap="backToHistory">
+      取消并返回结果
+    </view>
+  </block>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "景点列表",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#F0F9FF",
+  "backgroundTextStyle": "dark"
+}

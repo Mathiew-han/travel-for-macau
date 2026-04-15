@@ -1,0 +1,127 @@
+<view class="container">
+  <!-- 地图 -->
+  <view class="map-wrapper">
+    <map
+      id="route-map"
+      longitude="{{mapConfig.longitude}}"
+      latitude="{{mapConfig.latitude}}"
+      scale="{{mapConfig.scale}}"
+      markers="{{mapConfig.markers}}"
+      polyline="{{mapConfig.polyline}}"
+      bindtap="onMapTap"
+      style="width: 100%; height: 100%;"
+    ></map>
+
+    <!-- 地图提示 -->
+    <view class="map-hint" wx:if="{{mapSelectMode}}">
+      <text>点击地图选择{{selectingPoint === 'start' ? '起点' : '终点'}}</text>
+    </view>
+
+    <!-- 路线信息（浮动在地图上） -->
+    <view class="route-info-float" wx:if="{{distance}}">
+      <view class="info-item">
+        <text class="label">距离</text>
+        <text class="value">{{distance}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">时间</text>
+        <text class="value">{{duration}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作面板 -->
+  <view class="bottom-panel">
+    <!-- 位置选择 -->
+    <view class="location-section">
+      <!-- 起点 -->
+      <view class="location-item">
+        <view class="location-header">
+          <text class="location-label">起点</text>
+          <text class="location-name" wx:if="{{startPoint}}">{{startPoint.name}}</text>
+          <text class="location-name empty" wx:else>未选择</text>
+        </view>
+        <view class="button-group">
+          <button class="btn-small" data-type="start" bindtap="showLocationSelector">
+            列表
+          </button>
+          <button class="btn-small" data-type="start" bindtap="selectFromMap">
+            地图
+          </button>
+        </view>
+      </view>
+
+      <!-- 终点 -->
+      <view class="location-item">
+        <view class="location-header">
+          <text class="location-label">终点</text>
+          <text class="location-name" wx:if="{{endPoints.length}}">已选择 {{endPoints.length}} 个景点</text>
+          <text class="location-name empty" wx:else>未选择</text>
+        </view>
+        <view class="button-group">
+          <button class="btn-small" data-type="end" bindtap="showLocationSelector">
+            列表
+          </button>
+          <button class="btn-small" data-type="end" bindtap="selectFromMap">
+            地图
+          </button>
+        </view>
+        <view class="selected-list" wx:if="{{endPoints.length}}">
+          <view class="selected-item" wx:for="{{endPoints}}" wx:key="*this">
+            <text class="selected-name">{{index + 1}}. {{item.name}}</text>
+            <button class="remove-btn" data-index="{{index}}" bindtap="removeEndPoint">移除</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button 
+        class="btn-primary"
+        bindtap="planWalkingRoute"
+        loading="{{loading}}"
+        disabled="{{!startPoint || !endPoints.length || loading}}"
+      >
+        规划路线
+      </button>
+      <button 
+        class="btn-secondary"
+        bindtap="clearSelection"
+        wx:if="{{startPoint || endPoints.length}}"
+      >
+        清空
+      </button>
+    </view>
+  </view>
+
+  <!-- 位置选择弹窗 -->
+  <view class="modal-overlay" wx:if="{{showLocationSelector}}" bindtap="closeLocationSelector"></view>
+  <view class="modal-popup" wx:if="{{showLocationSelector}}">
+    <view class="modal-header">
+      <text class="modal-title">选择{{selectingPoint === 'start' ? '起点' : '终点（可多选）'}}</text>
+      <text class="close-btn" bindtap="closeLocationSelector">✕</text>
+    </view>
+
+    <scroll-view class="modal-content" scroll-y>
+      <!-- 当前位置 -->
+      <view class="location-option" wx:if="{{startPoint}}" data-location="{{startPoint}}" bindtap="selectLocation">
+        <view class="option-icon">📍</view>
+        <view class="option-info">
+          <text class="option-name">当前位置</text>
+          <text class="option-address">{{startPoint.name}}</text>
+        </view>
+      </view>
+
+      <!-- 景点列表 -->
+      <view class="location-option" wx:for="{{availableLocations}}" wx:key="id" data-location="{{item}}" bindtap="selectLocation">
+        <view class="option-icon">🎯</view>
+        <view class="option-info">
+          <text class="option-name">{{item.name}}</text>
+          <text class="option-address">{{item.address}}</text>
+        </view>
+        <text class="option-check" wx:if="{{selectingPoint === 'end' && item.selected}}">✓</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

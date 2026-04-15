@@ -1,0 +1,67 @@
+<view class="container">
+  <!-- 天气卡片 -->
+  <view class="weather-card">
+    <view class="weather-header">
+      <text class="location">澳门</text>
+      <text class="update-time">更新于 {{weather.updateTime || 'N/A'}}</text>
+    </view>
+    
+    <view class="weather-main">
+      <text class="weather-icon">{{weatherIcon}}</text>
+      <view class="weather-info">
+        <text class="temperature">{{weather.temperature}}°C</text>
+        <text class="condition">{{weather.weatherCondition || '未知'}}</text>
+      </view>
+    </view>
+    
+    <view class="weather-details">
+      <view class="detail-item">
+        <text class="label">湿度</text>
+        <text class="value">{{weather.humidity || '-'}}%</text>
+      </view>
+      <view class="detail-item">
+        <text class="label">风向</text>
+        <text class="value">{{weather.windDirection || '-'}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="label">风速</text>
+        <text class="value">{{weather.windSpeed || '-'}}级</text>
+      </view>
+    </view>
+    
+    <view class="weather-advice {{weather.goodForOutdoor ? 'good' : 'bad'}}">
+      <text>{{weather.travelAdvice || '天气适宜，适合游览'}}</text>
+    </view>
+  </view>
+  
+  <!-- 天气预报 -->
+  <view class="forecast-section">
+    <view class="section-title">未来天气预报</view>
+    <view class="forecast-list">
+      <block wx:for="{{forecast}}" wx:key="date">
+        <view class="forecast-item">
+          <text class="date">{{item.date}}</text>
+          <text class="icon">{{getWeatherIcon(item.weatherCondition)}}</text>
+          <text class="condition">{{item.weatherCondition}}</text>
+          <text class="temp">{{item.temperature}}°C</text>
+        </view>
+      </block>
+    </view>
+  </view>
+  
+  <!-- 根据天气推荐景点 -->
+  <view class="recommend-section">
+    <view class="section-title">天气推荐景点</view>
+    <view class="attraction-list">
+      <block wx:for="{{recommendedAttractions}}" wx:key="id">
+        <view class="attraction-item" bindtap="goToAttractionDetail" data-id="{{item.id}}">
+          <image class="attraction-image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="attraction-info">
+            <text class="attraction-name">{{item.name}}</text>
+            <text class="attraction-location">{{item.district}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

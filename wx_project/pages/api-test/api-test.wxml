@@ -1,0 +1,67 @@
+<!--pages/api-test/api-test.wxml-->
+<view class="api-test-container">
+  <view class="header">
+    <text class="title">API 测试工具</text>
+  </view>
+
+  <!-- 后端配置 -->
+  <view class="card">
+    <view class="card-title">后端配置</view>
+    <view class="form-item">
+      <text class="label">后端地址：</text>
+      <input class="input" value="{{baseURL}}" bindinput="onBaseURLChange" placeholder="http://localhost:8101/api" />
+    </view>
+    <button class="btn btn-primary" bindtap="saveConfig">保存配置</button>
+  </view>
+
+  <!-- 测试列表 -->
+  <view class="card">
+    <view class="card-title">API 测试</view>
+    
+    <view class="test-group">
+      <text class="group-title">用户接口</text>
+      <button class="btn btn-small" bindtap="testLogin">测试登录</button>
+      <button class="btn btn-small" bindtap="testGetCurrentUser">测试获取当前用户</button>
+    </view>
+
+    <view class="test-group">
+      <text class="group-title">天气接口</text>
+      <button class="btn btn-small" bindtap="testGetWeather">测试获取天气</button>
+      <button class="btn btn-small" bindtap="testWeatherRecommend">测试天气推荐</button>
+    </view>
+
+    <view class="test-group">
+      <text class="group-title">景点接口</text>
+      <button class="btn btn-small" bindtap="testGetAttractions">测试获取景点列表</button>
+      <button class="btn btn-small" bindtap="testGetPopularAttractions">测试获取热门景点</button>
+    </view>
+
+    <view class="test-group">
+      <text class="group-title">收藏接口</text>
+      <button class="btn btn-small" bindtap="testGetFavorites">测试获取收藏列表</button>
+    </view>
+  </view>
+
+  <!-- 测试结果 -->
+  <view class="card">
+    <view class="card-title">测试结果</view>
+    <view class="result-container">
+      <text class="result-text">{{testResult}}</text>
+    </view>
+    <button class="btn btn-secondary" bindtap="clearResult">清空结果</button>
+  </view>
+
+  <!-- 认证状态 -->
+  <view class="card">
+    <view class="card-title">认证状态</view>
+    <view class="status-item">
+      <text class="label">登录状态：</text>
+      <text class="value {{isLoggedIn ? 'success' : 'error'}}">{{isLoggedIn ? '已登录' : '未登录'}}</text>
+    </view>
+    <view class="status-item">
+      <text class="label">用户ID：</text>
+      <text class="value">{{userId || '-'}}</text>
+    </view>
+    <button class="btn btn-secondary" bindtap="clearAuth">清除认证</button>
+  </view>
+</view>

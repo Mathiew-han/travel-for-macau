@@ -1,0 +1,1196 @@
+/* pages/index/index.wxss */
+
+.container {
+  padding-bottom: 120rpx;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 50%, #F8FAFC 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 智能推荐卡片 */
+.smart-recommend-card {
+  position: relative;
+  margin: 20rpx;
+  padding: 40rpx;
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 40rpx rgba(14, 165, 233, 0.3);
+  z-index: 1;
+}
+
+.smart-header {
+  margin-bottom: 32rpx;
+}
+
+.smart-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 12rpx;
+}
+
+.smart-desc {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.smart-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.smart-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx 20rpx;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 16rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s;
+}
+
+.smart-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.smart-btn.primary {
+  background: #FFFFFF;
+}
+
+.smart-btn.primary .btn-text {
+  color: #0284C7;
+  font-weight: 600;
+}
+
+.btn-text {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+/* 背景装饰 */
+.container::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 70% 70%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 天气卡片 */
+.weather-card {
+  position: relative;
+  margin: 20rpx;
+  padding: 30rpx;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20rpx);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(14, 165, 233, 0.12),
+              0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  border: 1rpx solid rgba(14, 165, 233, 0.1);
+  z-index: 1;
+  animation: slideUp 0.5s ease-out;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
+.weather-icon {
+  font-size: 80rpx;
+  margin-right: 24rpx;
+  filter: drop-shadow(0 4rpx 8rpx rgba(0, 0, 0, 0.1));
+}
+
+.weather-info {
+  flex: 1;
+}
+
+.weather-temp {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #0C4A6E;
+  margin-bottom: 8rpx;
+  background: linear-gradient(135deg, #0C4A6E 0%, #0EA5E9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.weather-condition {
+  font-size: 26rpx;
+  color: #475569;
+}
+
+/* 旅游建议 */
+.advice-container {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.advice-item {
+  flex: 1;
+  padding: 16rpx;
+  border-radius: 16rpx;
+  font-size: 22rpx;
+  text-align: center;
+  backdrop-filter: blur(10rpx);
+  transition: transform 0.3s ease;
+}
+
+.advice-item:active {
+  transform: scale(0.98);
+}
+
+.advice-item.good {
+  background: rgba(52, 211, 153, 0.15);
+  color: #047857;
+  border: 1rpx solid rgba(52, 211, 153, 0.3);
+}
+
+.advice-item.bad {
+  background: rgba(248, 113, 113, 0.15);
+  color: #DC2626;
+  border: 1rpx solid rgba(248, 113, 113, 0.3);
+}
+
+.advice-item.moderate {
+  background: rgba(251, 191, 36, 0.15);
+  color: #D97706;
+  border: 1rpx solid rgba(251, 191, 36, 0.3);
+}
+
+/* 标签部分 */
+.tags-section {
+  position: relative;
+  margin: 24rpx 20rpx;
+  padding: 24rpx;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20rpx);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(14, 165, 233, 0.1),
+              0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  border: 1rpx solid rgba(14, 165, 233, 0.1);
+  z-index: 1;
+  animation: slideUp 0.6s ease-out;
+}
+
+.tags-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0C4A6E;
+  margin-bottom: 16rpx;
+  display: flex;
+  align-items: center;
+}
+
+.tags-title::before {
+  content: '';
+  width: 6rpx;
+  height: 24rpx;
+  background: linear-gradient(135deg, #0EA5E9 0%, #F59E0B 100%);
+  border-radius: 3rpx;
+  margin-right: 12rpx;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  border-radius: 40rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2rpx solid transparent;
+}
+
+.tag:active {
+  transform: scale(0.95);
+}
+
+.tag.default {
+  background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%);
+  color: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(14, 165, 233, 0.3);
+}
+
+.tag.active {
+  background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+  color: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(245, 158, 11, 0.3);
+  transform: scale(1.05);
+}
+
+/* 景点卡片列表 */
+.attractions-section {
+  position: relative;
+  margin: 24rpx 20rpx;
+  z-index: 1;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+  padding: 0 4rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #0C4A6E;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #0EA5E9;
+  display: flex;
+  align-items: center;
+}
+
+.attraction-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20rpx);
+  border-radius: 24rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 32rpx rgba(14, 165, 233, 0.12),
+              0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  border: 1rpx solid rgba(14, 165, 233, 0.1);
+  transition: all 0.3s ease;
+  animation: slideUp 0.4s ease-out backwards;
+}
+
+.attraction-card:nth-child(1) { animation-delay: 0.1s; }
+.attraction-card:nth-child(2) { animation-delay: 0.2s; }
+.attraction-card:nth-child(3) { animation-delay: 0.3s; }
+
+.attraction-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(14, 165, 233, 0.15);
+}
+
+.attraction-content {
+  display: flex;
+  padding: 20rpx;
+}
+
+.attraction-thumb {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.attraction-thumb image {
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx;
+}
+
+.attraction-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.attraction-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #0C4A6E;
+  margin-bottom: 8rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+.attraction-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 22rpx;
+  color: #475569;
+  margin-bottom: 8rpx;
+}
+
+.attraction-tag {
+  padding: 4rpx 12rpx;
+  background: rgba(245, 158, 11, 0.15);
+  color: #F59E0B;
+  border-radius: 12rpx;
+  font-size: 20rpx;
+}
+
+/* weui 组件样式覆盖 */
+.weui-cells {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(20rpx) !important;
+  margin: 20rpx !important;
+  border-radius: 24rpx !important;
+  box-shadow: 0 8rpx 32rpx rgba(14, 165, 233, 0.1) !important;
+  border: 1rpx solid rgba(14, 165, 233, 0.1) !important;
+}
+
+.weui-cell {
+  border-bottom: 1rpx solid rgba(224, 242, 254, 0.3) !important;
+  padding: 24rpx 30rpx !important;
+}
+
+.weui-cell:last-child {
+  border-bottom: none !important;
+}
+
+.weui-cell__title {
+  color: #0C4A6E !important;
+  font-size: 28rpx !important;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 120rpx 40rpx;
+  color: #475569;
+  font-size: 28rpx;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.empty-icon {
+  font-size: 140rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.4;
+}
+
+/* 动画 */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 375px) {
+  .weather-temp {
+    font-size: 48rpx;
+  }
+
+  .attraction-thumb {
+    width: 140rpx;
+    height: 140rpx;
+  }
+}
+/* ===================================
+   首页深度优化 - 增强版
+   =================================== */
+
+/* 天气卡片增强动画 */
+.weather-card {
+  animation: fadeInUpEnhanced 0.6s ease-out, float 4s ease-in-out infinite 1s;
+}
+
+/* 天气图标旋转效果 */
+.weather-icon {
+  animation: spin-slow 20s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 温度数字渐变动画 */
+.weather-temp {
+  animation: gradient-text-flow 3s linear infinite;
+  background: linear-gradient(90deg, #0C4A6E, #0EA5E9, #38BDF8, #0EA5E9, #0C4A6E);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes gradient-text-flow {
+  to { background-position: 200% center; }
+}
+
+/* 旅游建议卡片脉冲 */
+.advice-item {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.advice-item:active {
+  transform: scale(1.05);
+}
+
+.advice-item.good {
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10rpx rgba(52, 211, 153, 0);
+  }
+}
+
+/* 标签悬浮效果 */
+.tag {
+  position: relative;
+  overflow: hidden;
+}
+
+.tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.tag:active::before {
+  left: 100%;
+}
+
+/* 景点卡片3D效果 */
+.attraction-card {
+  transform-style: preserve-3d;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.attraction-card:active {
+  transform: translateY(-8rpx) rotateX(2deg);
+  box-shadow: 
+    0 16rpx 48rpx rgba(14, 165, 233, 0.2),
+    0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 景点缩略图放大效果 */
+.attraction-thumb {
+  overflow: hidden;
+  position: relative;
+}
+
+.attraction-thumb image {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.attraction-card:active .attraction-thumb image {
+  transform: scale(1.1);
+}
+
+/* 景点名称发光效果 */
+.attraction-name {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.attraction-card:active .attraction-name {
+  text-shadow: 0 0 20rpx rgba(14, 165, 233, 0.5);
+}
+
+/* 标签闪烁动画 */
+.attraction-tag {
+  animation: tag-glow 3s ease-in-out infinite;
+}
+
+@keyframes tag-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 10rpx 2rpx rgba(245, 158, 11, 0.6);
+  }
+}
+
+/* 加载动画增强 */
+.loading::before {
+  box-shadow: 0 0 20rpx rgba(14, 165, 233, 0.5);
+}
+
+/* 空状态图标动画 */
+.empty-icon {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20rpx);
+  }
+}
+
+/* 背景粒子效果 */
+.container::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(245, 158, 11, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: particle-float 20s ease-in-out infinite;
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(20rpx, -20rpx);
+  }
+  66% {
+    transform: translate(-20rpx, 20rpx);
+  }
+}
+
+/* ===================================
+   景点卡片布局优化
+   =================================== */
+
+/* 景点卡片区域 */
+.recommend-section {
+  margin: 30rpx 20rpx;
+  animation: slideUp 0.8s ease-out 0.3s both;
+}
+
+.recommend-section .section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #0C4A6E;
+  margin-bottom: 24rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid linear-gradient(135deg, #0EA5E9 0%, #F59E0B 100%);
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.recommend-section .section-title::before {
+  content: '🏛️';
+  font-size: 32rpx;
+}
+
+/* 网格布局 */
+.attraction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  padding: 0 10rpx;
+}
+
+/* 景点网格卡片 */
+.attraction-grid-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20rpx);
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 24rpx rgba(14, 165, 233, 0.15),
+              0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  border: 1rpx solid rgba(14, 165, 233, 0.15);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: card-pop 0.6s ease-out backwards;
+}
+
+.attraction-grid-card:nth-child(1) { animation-delay: 0.1s; }
+.attraction-grid-card:nth-child(2) { animation-delay: 0.2s; }
+.attraction-grid-card:nth-child(3) { animation-delay: 0.3s; }
+.attraction-grid-card:nth-child(4) { animation-delay: 0.4s; }
+.attraction-grid-card:nth-child(5) { animation-delay: 0.5s; }
+.attraction-grid-card:nth-child(6) { animation-delay: 0.6s; }
+
+.attraction-grid-card:active {
+  transform: translateY(-12rpx) scale(1.02);
+  box-shadow: 
+    0 20rpx 48rpx rgba(14, 165, 233, 0.25),
+    0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 景点图片容器 */
+.attraction-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220rpx;
+  overflow: hidden;
+}
+
+.attraction-image-wrapper image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.attraction-grid-card:active .attraction-image-wrapper image {
+  transform: scale(1.15);
+}
+
+/* 图片遮罩 */
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.05) 100%);
+  pointer-events: none;
+}
+
+/* 热门标签 */
+.hot-badge {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  padding: 6rpx 16rpx;
+  background: linear-gradient(135deg, #EF4444 0%, #F97316 100%);
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 600;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(239, 68, 68, 0.4);
+  z-index: 10;
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* 景点信息容器 */
+.attraction-info-wrapper {
+  padding: 20rpx;
+  position: relative;
+}
+
+/* 景点名称 */
+.attraction-grid-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #0C4A6E;
+  margin-bottom: 12rpx;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.4;
+  min-height: 78rpx;
+}
+
+/* 景点位置 */
+.attraction-location {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+  color: #64748B;
+  margin-bottom: 12rpx;
+}
+
+.location-icon {
+  width: 28rpx;
+  height: 28rpx;
+  flex-shrink: 0;
+}
+
+/* 景点描述 */
+.attraction-desc {
+  font-size: 22rpx;
+  color: #94A3B8;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.5;
+  min-height: 66rpx;
+}
+
+/* 景点标签 */
+.attraction-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 12rpx;
+}
+
+.attraction-tag-mini {
+  padding: 6rpx 14rpx;
+  background: rgba(14, 165, 233, 0.1);
+  color: #0EA5E9;
+  border-radius: 12rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  border: 1rpx solid rgba(14, 165, 233, 0.2);
+}
+
+/* 景点评分 */
+.attraction-rating {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid rgba(224, 242, 254, 0.5);
+}
+
+.rating-star {
+  font-size: 24rpx;
+}
+
+.rating-score {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #F59E0B;
+}
+
+.rating-count {
+  font-size: 20rpx;
+  color: #94A3B8;
+}
+
+/* 空状态优化 */
+.empty-state {
+  text-align: center;
+  padding: 120rpx 40rpx;
+  color: #64748B;
+  font-size: 28rpx;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.3;
+  display: block;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #64748B;
+  margin-bottom: 16rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #94A3B8;
+}
+
+/* ===================================
+   位置选择卡片样式
+   =================================== */
+
+.location-card {
+  position: relative;
+  margin: 20rpx;
+  padding: 24rpx;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+  backdrop-filter: blur(20rpx);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(14, 165, 233, 0.12),
+              0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  border: 2rpx solid rgba(14, 165, 233, 0.2);
+  z-index: 1;
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.location-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.location-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #0C4A6E;
+}
+
+.location-btn {
+  padding: 8rpx 16rpx;
+  background: linear-gradient(135deg, #0EA5E9 0%, #38BDF8 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.location-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 12rpx rgba(14, 165, 233, 0.4);
+}
+
+.location-display {
+  padding: 16rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid rgba(14, 165, 233, 0.1);
+}
+
+.location-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0C4A6E;
+  margin-bottom: 8rpx;
+}
+
+.location-coords {
+  display: block;
+  font-size: 20rpx;
+  color: #64748B;
+  font-family: monospace;
+}
+
+.location-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1rpx solid rgba(14, 165, 233, 0.2);
+  border-radius: 16rpx;
+  font-size: 22rpx;
+  color: #0C4A6E;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.action-btn:active {
+  background: rgba(14, 165, 233, 0.1);
+  transform: scale(0.98);
+}
+
+.action-btn .icon {
+  font-size: 32rpx;
+  margin-bottom: 4rpx;
+}
+
+/* ===================================
+   位置选择弹窗样式
+   =================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+.map-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-popup {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  max-height: 80vh;
+  z-index: 1000;
+  animation: slideUp 0.3s ease;
+}
+
+.location-picker {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.picker-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #0C4A6E;
+}
+
+.close-btn {
+  font-size: 32rpx;
+  color: #94A3B8;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.close-btn:active {
+  transform: scale(1.2);
+  color: #0C4A6E;
+}
+
+.picker-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16rpx;
+}
+
+.location-option {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #f9f9f9;
+  border-radius: 16rpx;
+  margin-bottom: 12rpx;
+  transition: all 0.3s ease;
+  border: 2rpx solid transparent;
+}
+
+.location-option:active {
+  background: rgba(14, 165, 233, 0.1);
+  border-color: #0EA5E9;
+  transform: scale(0.98);
+}
+
+.option-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.option-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.option-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #0C4A6E;
+}
+
+.option-desc {
+  font-size: 20rpx;
+  color: #94A3B8;
+}
+
+.option-arrow {
+  font-size: 24rpx;
+  color: #0EA5E9;
+  margin-left: 12rpx;
+}
+
+.option-check {
+  font-size: 28rpx;
+  color: #10B981;
+  margin-left: 12rpx;
+  font-weight: bold;
+}
+
+/* 地图选点模式 */
+.map-select-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  background-color: #ffffff;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-select-header {
+  padding: 16rpx 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  z-index: 102;
+}
+
+.map-select-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.map-select-modal map {
+  flex: 1;
+}
+
+.map-center-marker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40rpx;
+  height: 40rpx;
+  transform: translate(-50%, -100%);
+  z-index: 210;
+  pointer-events: none;
+}
+
+.map-pin {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 28rpx;
+  height: 28rpx;
+  background: #0EA5E9;
+  border-radius: 50% 50% 50% 0;
+  transform: translate(-50%, -20%) rotate(-45deg);
+  box-shadow: 0 6rpx 16rpx rgba(14, 165, 233, 0.35);
+}
+
+.map-pin-core {
+  position: absolute;
+  left: 50%;
+  top: 4rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translate(-50%, 0);
+}
+
+.map-select-footer {
+  position: absolute;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 24rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 18rpx 20rpx;
+  box-shadow: 0 16rpx 40rpx rgba(15, 23, 42, 0.18);
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  z-index: 220;
+}
+
+.map-location-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.map-location-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.map-location-desc {
+  font-size: 22rpx;
+  color: #64748B;
+}
+
+.map-confirm-btn {
+  background: #0EA5E9;
+  color: #ffffff;
+  font-size: 26rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 14rpx;
+  line-height: 1.2;
+}
+
+.map-confirm-btn:active {
+  transform: scale(0.98);
+  background: #0284C7;
+}

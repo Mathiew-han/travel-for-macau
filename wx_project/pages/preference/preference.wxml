@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="page-title">兴趣偏好</view>
+
+  <view class="section">
+    <view class="section-title">喜欢的类型</view>
+    <checkbox-group bindchange="onCategoryChange">
+      <label class="option" wx:for="{{categoryOptions}}" wx:key="value">
+        <checkbox value="{{item.value}}" checked="{{item.checked}}" />
+        <text class="option-text">{{item.label}}</text>
+      </label>
+    </checkbox-group>
+  </view>
+
+  <view class="section">
+    <view class="section-title">兴趣标签</view>
+    <checkbox-group bindchange="onTagChange">
+      <label class="option" wx:for="{{tagOptions}}" wx:key="value">
+        <checkbox value="{{item.value}}" checked="{{item.checked}}" />
+        <text class="option-text">{{item.label}}</text>
+      </label>
+    </checkbox-group>
+  </view>
+
+  <view class="section">
+    <view class="section-title">预算偏好</view>
+    <radio-group bindchange="onBudgetChange">
+      <label class="option" wx:for="{{budgetOptions}}" wx:key="value">
+        <radio value="{{item.value}}" checked="{{item.value === selectedBudget}}" />
+        <text class="option-text">{{item.label}}</text>
+      </label>
+    </radio-group>
+  </view>
+
+  <button class="save-btn" bindtap="savePreferences">保存偏好</button>
+</view>

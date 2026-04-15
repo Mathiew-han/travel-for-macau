@@ -1,0 +1,65 @@
+<!--pages/login/login.wxml-->
+<view class="login-container">
+  <!-- 登录头部 -->
+  <view class="login-header">
+    <image class="logo" src="/assets/images/logo.png" mode="aspectFit"></image>
+    <text class="title">澳门旅游推荐</text>
+    <text class="subtitle">欢迎登录</text>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <!-- 错误提示 -->
+    <view class="error-tip" wx:if="{{errorMsg}}">
+      {{errorMsg}}
+    </view>
+
+    <!-- 用户名输入 -->
+    <view class="form-item">
+      <text class="form-label">账号</text>
+      <input 
+        class="form-input"
+        type="text"
+        placeholder="请输入账号"
+        value="{{username}}"
+        bindinput="onUsernameInput"
+        placeholder-class="input-placeholder"
+      />
+    </view>
+
+    <!-- 密码输入 -->
+    <view class="form-item">
+      <text class="form-label">密码</text>
+      <input 
+        class="form-input"
+        type="password"
+        placeholder="请输入密码"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+        placeholder-class="input-placeholder"
+      />
+    </view>
+
+    <!-- 登录按钮 -->
+    <view class="button-group">
+      <button 
+        class="login-btn"
+        bindtap="handleLogin"
+        disabled="{{loading}}"
+        loading="{{loading}}"
+      >
+        {{loading ? '登录中...' : '登录'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 底部链接 -->
+  <view class="form-footer">
+    <text class="link" bindtap="goToRegister">还没有账号？去注册</text>
+  </view>
+
+  <!-- 登录提示 -->
+  <view class="login-tips">
+    <text class="tip">提示：首次使用请先注册账号</text>
+  </view>
+</view>

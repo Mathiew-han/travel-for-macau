@@ -1,0 +1,165 @@
+<!--pages/favorites/favorites.wxml-->
+<view class="favorites-container">
+  <!-- 未登录提示 -->
+  <view class="not-logged-in" wx:if="{{!isLoggedIn}}">
+    <view class="login-prompt">
+      <text class="prompt-title">收藏您喜欢的景点</text>
+      <text class="prompt-subtitle">登录后查看您的收藏列表</text>
+      <button class="login-btn" bindtap="goToLogin">立即登录</button>
+    </view>
+  </view>
+
+  <!-- 已登录状态 -->
+  <view class="logged-in" wx:else>
+    <!-- 统计卡片 -->
+    <view class="stats-header">
+      <view class="stats-card">
+        <view class="stat-item" bindtap="filterByStatus" data-status="">
+          <text class="stat-value">{{stats.total || 0}}</text>
+          <text class="stat-label">全部</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item" bindtap="filterByStatus" data-status="已游览">
+          <text class="stat-value">{{stats.visited || 0}}</text>
+          <text class="stat-label">已游览</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item" bindtap="filterByStatus" data-status="计划中">
+          <text class="stat-value">{{stats.planning || 0}}</text>
+          <text class="stat-label">计划中</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 筛选栏 -->
+    <view class="filter-section">
+      <view class="filter-bar">
+        <picker mode="selector" range="{{visitStatusOptions}}" range-key="label" value="{{currentVisitStatus}}" bindchange="onVisitStatusChange">
+          <view class="filter-item">
+            <text class="filter-icon"></text>
+            <text class="filter-text">{{visitStatusOptions[currentVisitStatus].label}}</text>
+            <text class="filter-arrow">▼</text>
+          </view>
+        </picker>
+        <picker mode="selector" range="{{sortOptions}}" range-key="label" value="{{currentSort}}" bindchange="onSortChange">
+          <view class="filter-item">
+            <text class="filter-icon"></text>
+            <text class="filter-text">{{sortOptions[currentSort].label}}</text>
+            <text class="filter-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 收藏列表 -->
+    <view class="favorites-list">
+      <!-- 加载中 -->
+      <view class="loading-state" wx:if="{{loading}}">
+        <view class="loading-spinner"></view>
+        <text class="loading-text">加载中...</text>
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:elif="{{favorites.length == 0}}">
+        <text class="empty-title">还没有收藏景点</text>
+        <text class="empty-subtitle">快去发现喜欢的景点吧</text>
+        <button class="discover-btn" bindtap="goToAttractions">发现景点</button>
+      </view>
+
+      <!-- 收藏卡片列表 -->
+      <view class="cards-wrapper" wx:else>
+        <view class="favorite-card" wx:for="{{favorites}}" wx:key="id" bindtap="goToDetail" data-id="{{item.attractionId}}">
+          <!-- 图片区域 -->
+          <view class="card-image-wrapper">
+            <image class="card-image" src="{{item.image}}" mode="aspectFill" onerror=""></image>
+            <view class="image-overlay">
+              <view class="status-badge status-{{item.visitStatus || '未游览'}}">
+                <text class="badge-text">{{item.visitStatus || '未游览'}}</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 内容区域 -->
+          <view class="card-content">
+            <view class="card-header">
+              <text class="card-title">{{item.name}}</text>
+              <view class="card-actions" bindtap="handleActionTap">
+                <view class="action-btn edit-btn" bindtap="editFavorite" data-id="{{item.id}}">
+                  编辑
+                </view>
+                <view class="action-btn delete-btn" bindtap="confirmRemove" data-id="{{item.id}}" data-name="{{item.name}}">
+                  删除
+                </view>
+              </view>
+            </view>
+
+            <view class="card-info">
+              <view class="info-item">
+                <text class="info-text">{{item.district}}</text>
+              </view>
+              <view class="info-item" wx:if="{{item.notes}}">
+                <text class="info-text note-text">{{item.notes}}</text>
+              </view>
+            </view>
+
+            <view class="card-footer">
+              <text class="footer-date">收藏于 {{item.createTime || item.createdAt}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分页 -->
+    <view class="pagination-section" wx:if="{{totalPages > 1}}">
+      <view class="pagination">
+        <view class="page-btn prev-btn {{currentPage == 1 ? 'disabled' : ''}}" bindtap="changePage" data-page="{{currentPage - 1}}">
+          <text class="page-icon">‹</text>
+        </view>
+        <view class="page-numbers">
+          <view class="page-number {{currentPage == item ? 'active' : ''}}" wx:for="{{pageNumbers}}" wx:key="*this" bindtap="changePage" data-page="{{item}}">
+            {{item}}
+          </view>
+        </view>
+        <view class="page-btn next-btn {{currentPage == totalPages ? 'disabled' : ''}}" bindtap="changePage" data-page="{{currentPage + 1}}">
+          <text class="page-icon">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 编辑笔记弹窗 -->
+<view class="modal-overlay" wx:if="{{showEditModal}}" bindtap="closeModal">
+  <view class="modal-container" bindtap="handleModalTap">
+    <view class="modal-header">
+      <text class="modal-title">编辑收藏</text>
+      <view class="modal-close" bindtap="closeModal">
+        <text class="close-icon">✕</text>
+      </view>
+    </view>
+    
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">游览状态</text>
+        <picker mode="selector" range="{{visitStatusList}}" value="{{currentEditStatus}}" bindchange="onEditStatusChange">
+          <view class="picker-field">
+            <text class="picker-value">{{visitStatusList[currentEditStatus]}}</text>
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">游览笔记</text>
+        <textarea class="form-textarea" placeholder="记录您的游览感受..." value="{{editNote}}" bindinput="onNoteInput" maxlength="200" placeholder-class="textarea-placeholder"></textarea>
+        <text class="char-count">{{editNote.length || 0}}/200</text>
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <button class="modal-btn cancel-btn" bindtap="closeModal">取消</button>
+      <button class="modal-btn confirm-btn" bindtap="saveNote">保存</button>
+    </view>
+  </view>
+</view>

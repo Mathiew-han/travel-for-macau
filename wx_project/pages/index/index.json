@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "澳门旅游推荐",
+  "usingComponents": {
+    "mp-cells": "weui-miniprogram/cells/cells",
+    "mp-cell": "weui-miniprogram/cell/cell",
+    "mp-icon": "weui-miniprogram/icon/icon",
+    "mp-badge": "weui-miniprogram/badge/badge",
+    "mp-loading": "weui-miniprogram/loading/loading",
+    "mp-grids": "weui-miniprogram/grids/grids"
+  },
+  "backgroundColor": "#F0F9FF",
+  "backgroundTextStyle": "dark"
+}

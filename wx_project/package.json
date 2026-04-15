@@ -1,0 +1,15 @@
+{
+  "name": "wx_project",
+  "version": "1.0.0",
+  "description": "这是澳门旅游推荐系统的微信小程序版本，提供景点查询、天气信息、收藏管理等功能。",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": ".eslintrc.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
